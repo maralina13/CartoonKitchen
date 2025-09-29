@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${dish.name}">Рецепт</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2 th:text="${dish.name}">Название</h2>
+
+    <div class="row my-3">
+        <div class="col-md-6" th:if="${dish.cartoonImageUrl}">
+            <img class="img-fluid rounded" th:src="${dish.cartoonImageUrl}" alt="Картинка из мультфильма">
+        </div>
+        <div class="col-md-6" th:if="${dish.imageUrl}">
+            <img class="img-fluid rounded" th:src="${dish.imageUrl}" alt="Готовое блюдо">
+        </div>
+    </div>
+
+    <p><strong>Категория:</strong> <span th:text="${dish.category.name}"></span></p>
+    <p th:if="${dish.author}"><strong>Автор:</strong> <span th:text="${dish.author.username}"></span></p>
+
+    <h4>Ингредиенты:</h4>
+    <ul>
+        <li th:each="ingredient : ${dish.ingredients}" th:text="${ingredient.name}"></li>
+    </ul>
+
+    <h4>Шаги приготовления:</h4>
+    <ol>
+        <li th:each="step : ${dish.steps}">
+            <p th:text="${step.description}"></p>
+        </li>
+    </ol>
+
+    <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+        <form th:action="@{/dishes/delete/{id}(id=${dish.id})}" method="post">
+            <button type="submit" class="btn btn-danger">Удалить рецепт</button>
+        </form>
+    </div>
+
+    <a href="/" class="btn btn-link mt-3">Назад</a>
+</div>
+</body>
+</html>
